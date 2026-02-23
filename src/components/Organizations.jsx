@@ -8,14 +8,14 @@ const Experience = [
     title: "ACM-VIT",
     description: "Proud ACM-VIT member, pivotal in Carpoolit app development. Orchestrated Gravitas 23 events, featuring the innovative Hybrid Cryptic Hunt 2.0 and Codex Cryptum. Passionate about merging technology and creativity to craft unforgettable experiences. Committed to advancing the intersection of innovation and human engagement.Dedicated to advancing technology and creativity for unforgettable, impactful experiences.",
     image: "/images/acmf.png",
-    date:"2023"
+    date:"April 2023 - October 2025"
   },
   {
     id: 2,
     title: "Vinnovate-IT",
     description: "At VinnovateIT, I am a dedicated team member adeptly navigating the intersections of technology and management. Playing an integral role in the LinkedIn department, I actively craft impactful posts to enhance our online presence, foster collaboration, and share valuable insights. My commitment spans both technical and strategic dimensions, ensuring a comprehensive contribution to our organization's success.",
     image: "/images/gjd.ico",
-    date:"2023"
+    date:"May 2023 - Jan 2025"
   }
 ];
 

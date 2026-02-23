@@ -81,7 +81,14 @@ const About = () => {
           <h1 className='text-white mb-4 text-4xl sm:text-5xl lg:text-6xl font-bold font-sans xsm:text-center'>About Me </h1>
           <TypeAnimation className='text-white text-base font-mono lg:text-lg xsm:text-xs'
       sequence={[ 
-        'Eshita Chokhani here, currently studying Information Technology at Vellore Institute of Technology. My world revolves around problem-solving, with a keen focus on web development and machine learning. Beyond the tech realm, I find joy in exploring the elegance of mathematics and integrating them in my applications. Additionally, I have a flair for designing applications and value effective collaboration. Excited about the dynamic field of technology, I am committed to continuous learning in my junior year. Fun fact: I can dance on skates!',
+        "I’m a final-year engineering student with a growing focus on building reliable, scalable software systems. Over the past few years, I’ve:
+        Built full-stack web and mobile applications
+        Competed in hackathons
+        Strengthened my foundation in data structures & algorithms
+        Earned the AWS Certified Solutions Architect – Associate (SAA) certification
+        I value clarity, clean systems, and communication just as much as I value technical depth.
+        Outside of code?
+        I write, experiment with new tools, and constantly refine how I think about building technology."
         1000,
       ]}
       wrapper="span"
