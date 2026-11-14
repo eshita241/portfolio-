@@ -1,54 +1,10 @@
 import React from 'react';
-import ProjectCard from './ProjectCard';
-import { motion } from "framer-motion";
 
-const ProjectSection = () => {
-    const ProjectsData =[
-        {
-            id:1,
-            title:"Library Management Backend",
-            image:"/images/libMan.png",
-            description:'Backend',
-            gitUrl:"https://github.com/eshita241/librarymng-backend-eshita.git",
-        },
-        {
-            id:3,
-            title:"Carpoolit",
-            image:"/images/Carpoolit.png",
-            description:'App',
-            gitUrl:"https://github.com/eshita241/carpoolit-app-eshita.git",
-        },
-        {
-            id:4,
-            title:"MP3by4",
-            image:"/images/mp3by4.png",
-            description:'Chrome extension',
-            gitUrl:"https://github.com/eshita241/mp3by4",
-        },
-        {
-            id:5,
-            title:"Concept Crafters",
-            image:"/images/ConceptCrafters.png",
-            description:'Design',
-            gitUrl:"https://www.figma.com/file/2ZEvzUaPciiWtQZoYu64XH/Concept-Crafters?type=design&node-id=1%3A32&mode=design&t=WM8KRPi7JBBBSqfb-1",
-        },
+const projects = [
+  { title: 'Carpoolit', category: 'Mobile app', description: 'A campus carpooling app developed with ACM-VIT. More about my contribution coming soon.', href: 'https://github.com/eshita241/carpoolit-app-eshita' },
+  { title: 'MP3by4', category: 'Chrome extension', description: 'An audio-focused Chrome extension. More about the project coming soon.', href: 'https://github.com/eshita241/mp3by4' },
+];
 
-    ]
-  return (
-    <><section id="projects" className='flex justify-center items-center flex-col py-20'>
-        <h2 className='text-white xsm:mb-9 sm:mb-14 xsm:text-4xl sm:text-5xl lg:text-6xl font-bold mt-10 font-sans'>My Projects</h2>
-    <motion.div initial={{x:'10%', opacity:0}}
-    animate= {{ x:'0%',opacity:1}}
-    transition={{delay:2}} className='sm:grid grid-cols-2 gap-7 xsm:flex xsm:flex-col'>
-        {
-            ProjectsData.map((project) => <ProjectCard key={project.id} title={project.title} description={project.description} imgUrl={project.image} gitUrl={project.gitUrl} desc={project.description}/>)
-        }
-    </motion.div>
-        
-    </section>
-    
-    </>
-  )
+export default function ProjectSection() {
+  return <section className="page-section" id="projects" aria-labelledby="projects-title"><div className="section-heading"><span className="section-number">04 /</span><h2 id="projects-title">selected work</h2><span className="section-line" /><span className="section-index">built & explored</span></div><p className="section-intro">A few things I’ve built and explored.</p><div className="project-grid">{projects.map((project, index) => <article className={'project-card project-card-' + (index + 1)} key={project.title}><div className="project-card-content"><p className="project-category">{project.category}</p><h3>{project.title}</h3><p>{project.description}</p><a className="intro-link" href={project.href} target="_blank" rel="noopener noreferrer">View project <span aria-hidden="true">↗</span><span className="sr-only"> (opens in a new tab)</span></a></div>{index === 0 ? <div className="project-image"><img src="/images/carpool-play.webp" alt="Carpool app screen from its Google Play listing" /></div> : <div className="audio-art" aria-hidden="true"><span /><span /><span /><span /><span /><span /></div>}</article>)}</div></section>;
 }
-
-export default ProjectSection;

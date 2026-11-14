@@ -1,46 +1,31 @@
-import React from 'react';
-import { VerticalTimeline, VerticalTimelineElement } from 'react-vertical-timeline-component';
-import 'react-vertical-timeline-component/style.min.css';
+import React, { useState } from 'react';
 
-const Experience = [
-  {
-    id: 1,
-    title: "ACM-VIT",
-    description: "Proud ACM-VIT member, pivotal in Carpoolit app development. Orchestrated Gravitas 23 events, featuring the innovative Hybrid Cryptic Hunt 2.0 and Codex Cryptum. Passionate about merging technology and creativity to craft unforgettable experiences. Committed to advancing the intersection of innovation and human engagement.Dedicated to advancing technology and creativity for unforgettable, impactful experiences.",
-    image: "/images/acmf.png",
-    date:"April 2023 - October 2025"
-  },
-  {
-    id: 2,
-    title: "Vinnovate-IT",
-    description: "At VinnovateIT, I am a dedicated team member adeptly navigating the intersections of technology and management. Playing an integral role in the LinkedIn department, I actively craft impactful posts to enhance our online presence, foster collaboration, and share valuable insights. My commitment spans both technical and strategic dimensions, ensuring a comprehensive contribution to our organization's success.",
-    image: "/images/gjd.ico",
-    date:"May 2023 - Jan 2025"
-  }
+const experience = [
+  { company: 'Thermo Fisher Scientific', logo: '/images/thermo-fisher.svg', logoStyle: 'logo-dark', role: 'Software Development Engineer I', date: 'Current', description: 'I’m currently a Software Development Engineer I at Thermo Fisher Scientific. A closer look at my work, responsibilities, and learnings will be added here.' },
+  { company: 'Samsung PRISM', logo: '/images/samsung.png', logoStyle: 'logo-light', role: 'Internship', date: 'Jul 2025 – Dec 2025', description: 'A six-month internship with Samsung PRISM, from July to December 2025. Project context, my contribution, and key learnings will be added here.' },
+  { company: 'ACM-VIT', logo: '/images/acmf.png', logoStyle: 'logo-dark logo-square', role: 'Member', date: 'Apr 2023 – Oct 2025', description: 'Contributed to the development of Carpoolit and helped organize Gravitas 2023 events, including Hybrid Cryptic Hunt 2.0 and Codex Cryptum.' },
+  { company: 'Vinnovate-IT', logo: '/images/viit.png', logoStyle: 'logo-dark', role: 'Member', date: 'May 2023 – Jan 2025', description: 'Worked with the LinkedIn team on posts and communications, contributing to the organization’s online presence alongside technical and management activities.' },
 ];
 
-const Organizations = () => {
-  
-
-  return (
-    <section id="experience" className='flex justify-center items-center flex-col py-20 text-white'>
-      <h2 className='text-white sm:mb-[3.4rem] sm:text-5xl lg:text-6xl font-bold mt-10 font-sans xsm:text-4xl'>Organizations</h2>
-            <VerticalTimeline>
-              {Experience.map((project) => (
-          (<React.Fragment key={project.id} title={project.title} description={project.description} icon={project.image} date={project.date}>
-              <VerticalTimelineElement contentStyle={{background:'#0d1117',boxShadow:"none",border:"4px dashed darkgreen",padding:"1.3rem 2rem"}}
-              contentArrowStyle={{borderRight:'1rem solid darkgreen'}}
-              date={project.date}
-              iconStyle={{background: 'url(' + project.image + ') center/cover no-repeat' }}>
-              <h2 className="text-white"><span>Volunteer experience: </span>{project.title}</h2>
-              <p className="text-green">{project.description}</p>
-              </VerticalTimelineElement>
-             </React.Fragment>
-          )
-        ))}
-        </VerticalTimeline>
-    </section>
-  )
+function ExperienceCard({ item, index }) {
+  const [expanded, setExpanded] = useState(false);
+  const descriptionId = `experience-description-${index}`;
+  function toggle() {
+    setExpanded(!expanded);
+  }
+  return <div className="experience-entry"><article className="experience-row">
+    <span className="experience-dot" aria-hidden="true" />
+    <div className="experience-card-top">
+    <button className="experience-toggle" type="button" aria-expanded={expanded} aria-controls={descriptionId} onClick={toggle}>{expanded ? 'Show less' : 'Read more'}<span aria-hidden="true">{expanded ? ' −' : ' +'}</span><span className="sr-only"> about {item.company}</span></button>
+    </div>
+    <div className="experience-card-heading">
+      <div className={`experience-logo ${item.logoStyle}`}><img src={item.logo} alt={`${item.company} logo`} loading="lazy" /></div>
+      <div className="experience-company"><h3>{item.company}</h3><p className="experience-role">{item.role}</p></div>
+    </div>
+    <p className="section-copy experience-description" id={descriptionId} hidden={!expanded}>{item.description}</p>
+  </article><p className="experience-date experience-timeline-date">{item.date}</p></div>;
 }
 
-export default Organizations;
+export default function Organizations() {
+  return <section className="page-section" id="experience" aria-labelledby="experience-title"><div className="section-heading"><span className="section-number">03 /</span><h2 id="experience-title">experience</h2><span className="section-line" /><span className="section-index">the journey</span></div><p className="section-intro">Places I’ve learned, collaborated, and built along the way.</p><div className="experience-list">{experience.map((item, index) => <ExperienceCard item={item} index={index} key={item.company} />)}</div></section>;
+}
