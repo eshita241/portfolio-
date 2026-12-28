@@ -3,7 +3,7 @@ import './App.css';
 import Header from './components/header';
 import Home from './components/home';
 import About from './components/about';
-import Organizations from './components/Organizations';
+import Experience from './components/Experience';
 import ProjectSection, { FeaturedWork } from './components/ProjectSection';
 import Contact from './components/Contact';
 
@@ -19,7 +19,7 @@ export default function App() {
           <Home />
           <FeaturedWork />
           <About />
-          <Organizations />
+          <Experience />
           <ProjectSection />
           <Contact />
         </main>

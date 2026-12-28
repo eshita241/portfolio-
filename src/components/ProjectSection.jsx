@@ -1,30 +1,31 @@
 import React from 'react';
-import { FiArrowUpRight, FiFolder, FiMapPin, FiPlay } from 'react-icons/fi';
+import { FiArrowUpRight, FiFolder, FiMapPin } from 'react-icons/fi';
 import { LuLeaf } from 'react-icons/lu';
+import ProjectCard from './ProjectCard';
 import SectionHeading from './SectionHeading';
 
-const carpoolit = {
-  title: 'Carpoolit',
-  description: 'An ACM-VIT app that helps students find and share rides to and from campus.',
-  href: 'https://github.com/eshita241/carpoolit-app-eshita',
+const uniPool = {
+  title: 'UniPool',
+  description: 'Built ride creation and booking services in Go Fiber and integrated authentication for 600+ active users. Refined the React Native app’s ride-sharing flows based on commuter needs.',
+  url: 'https://play.google.com/store/apps/details?id=com.carpoolitapp&hl=en_IN',
+  linkLabel: 'Google Play',
 };
 
-const mp3by4 = {
-  title: 'MP3by4',
-  description: 'A text-to-video project that uses Python and OpenCV to render clips in parallel.',
-  href: 'https://github.com/eshita241/mp3by4',
-};
-
-const waveform = [18, 26, 33, 48, 70, 40, 79, 100, 64, 42, 28, 52, 87, 58, 33, 54, 71, 42, 30, 58, 31, 33, 20];
-
-function ProjectLink({ project, children }) {
-  return (
-    <a className="text-link" href={project.href} target="_blank" rel="noopener noreferrer">
-      {children} <FiArrowUpRight aria-hidden="true" />
-      <span className="sr-only"> ({project.title} on GitHub, opens in a new tab)</span>
-    </a>
-  );
-}
+const projects = [
+  {
+    title: 'RMFPL Production',
+    description: 'Digitized 90% of production record-keeping with a touch-friendly React interface and capacity warnings. Built authenticated Express.js APIs backed by Prisma and PostgreSQL, with role-based access and audit logs.',
+    url: 'https://github.com/eshita241/rmfpl_prod',
+    linkLabel: 'GitHub',
+  },
+  {
+    title: 'Windows TCP Chat Server',
+    description: 'Built a single-client IPv4 chat server in C++ with Winsock 2. Added diagnostics for Winsock initialization, socket creation, and failures when binding or listening.',
+    url: 'https://github.com/eshita241/chatApplication',
+    linkLabel: 'GitHub',
+  },
+  uniPool,
+];
 
 export function FeaturedWork() {
   return (
@@ -32,12 +33,15 @@ export function FeaturedWork() {
       <div className="featured-work">
         <div className="featured-heading">
           <h2 id="featured-title">Featured work</h2>
-          <ProjectLink project={carpoolit}>Explore Carpoolit</ProjectLink>
+          <a className="text-link" href={uniPool.url} target="_blank" rel="noopener noreferrer">
+            Explore UniPool <FiArrowUpRight aria-hidden="true" />
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>
         </div>
         <div className="featured-stage">
           <div className="app-preview">
             <div className="app-preview-header">
-              <span className="app-brand"><LuLeaf aria-hidden="true" /> Carpoolit</span>
+              <span className="app-brand"><LuLeaf aria-hidden="true" /> UniPool</span>
               <span className="app-preview-type">Campus ride sharing</span>
             </div>
             <div className="app-preview-body">
@@ -56,44 +60,12 @@ export function FeaturedWork() {
   );
 }
 
-function AudioPreview() {
-  return (
-    <div className="audio-preview" aria-hidden="true">
-      <div className="audio-wave">
-        {waveform.map((height, index) => <i key={index} style={{ '--bar-height': `${height}%` }} />)}
-      </div>
-      <div className="audio-controls"><span><FiPlay /></span><i /></div>
-    </div>
-  );
-}
-
-function ProjectCard({ project, className, children }) {
-  return (
-    <article className={`project-card ${className}`}>
-      <div className="project-copy">
-        <h3>{project.title}</h3>
-        <p>{project.description}</p>
-        <ProjectLink project={project}>View project</ProjectLink>
-      </div>
-      {children}
-    </article>
-  );
-}
-
 export default function ProjectSection() {
   return (
     <section className="page-section" id="projects" aria-labelledby="projects-title">
       <SectionHeading id="projects-title" icon={FiFolder} title="Selected work" />
       <div className="project-grid">
-        <ProjectCard project={carpoolit} className="project-carpool">
-          <div className="phone-preview" aria-hidden="true">
-            <div className="phone-camera" />
-            <img src={`${process.env.PUBLIC_URL}/images/Carpoolit.png`} alt="" loading="lazy" width="495" height="336" />
-          </div>
-        </ProjectCard>
-        <ProjectCard project={mp3by4} className="project-audio">
-          <AudioPreview />
-        </ProjectCard>
+        {projects.map((project) => <ProjectCard key={project.title} {...project} />)}
       </div>
     </section>
   );
