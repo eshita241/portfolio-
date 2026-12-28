@@ -15,7 +15,7 @@ const Navbar = () => {
             <div className='nav-menu bg-text2 px-9 py-2 bg-opacity-20 rounded-2xl flex gap-10'>
                 <a href="#home" className=' text-white hover:text-green hover:rounded-2xl'>Home</a>
                 <a href="#about" className=' text-white hover:text-green hover:rounded-2xl'>About</a>
-                <a href="#experience" className=' text-white hover:text-green hover:rounded-2xl'>Organizations</a>
+                <a href="#experience" className=' text-white hover:text-green hover:rounded-2xl'>Experience</a>
                 <a href="#projects" className=' text-white hover:text-green hover:rounded-2xl'>Projects</a>
                 <a href="#contact" className=' text-white hover:text-green hover:rounded-2xl'>Contact</a>
             </div>

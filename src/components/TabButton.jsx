@@ -4,7 +4,7 @@ const TabButton = ({ selectTab, active, children }) => {
     return (
       <button
         onClick={selectTab}
-        className={`mr-4 hover:text-white hover:border-b-2 hover:border-green transition text-green ${active ? 'border-b-2 border-green text-white' : ''}`}
+        className={`border-b-2 transition hover:border-green hover:text-white ${active ? 'border-green text-white' : 'border-white/0 text-green'}`}
       >
         {children}
       </button>

@@ -1,42 +1,32 @@
 import Home from "./components/home";
 import './App.css';
 import Header from "./components/header";
-import SectionDivider from "./components/section-divider";
 import SocialLinks from "./components/SocialLink";
 import Contact from "./components/Contact";
 import About from "./components/about";
 import ProjectSection from "./components/ProjectSection";
-import Organizations from "./components/Organizations";
+import Experience from "./components/Experience";
 
 
 
 function App() {
   return (
-      <><main className="w-full h-screen bg-black overflow-x-hidden px-1">
-    <Header />
-          <div className="w-full h-[88vh] xl:flex items-center gap-20 justify-between">
-            <div className="hidden xl:inline-flex w-32 h-full fixed left-0 bottom-0">
-            <SocialLinks/>
-            </div>
-            <div className="mx-auto p-4" id="home">
-              <Home/>
-            </div>
-          </div>
-          <div id="about">
-            <About/>
-          </div>
-          <div>
-          <Organizations/>
-          </div>
-          <div>
-          <ProjectSection/>
-          </div>
-          <div>
-          <Contact/>
-          </div>
-          <p className="bottom-0 mb-4 text-white text-center flex justify-center items-center flex-row"> Made with <img src="/images/shape.png" width={27} alt="heart"></img> by Eshita</p>
+    <div className="min-h-screen bg-black [overflow-wrap:anywhere]">
+      <Header />
+      <div className="fixed inset-y-0 left-0 hidden w-20 xl:block">
+        <SocialLinks />
+      </div>
+      <main>
+        <Home />
+        <About />
+        <Experience />
+        <ProjectSection />
+        <Contact />
       </main>
-  </>
+      <footer className="flex flex-wrap items-center justify-center px-4 pb-4 text-center text-white">
+        Made with <img src="/images/shape.png" width={27} alt="heart" /> by Eshita
+      </footer>
+    </div>
   );
 }
 
