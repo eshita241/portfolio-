@@ -6,6 +6,7 @@ import About from './components/about';
 import Experience from './components/Experience';
 import ProjectSection, { FeaturedWork } from './components/ProjectSection';
 import Contact from './components/Contact';
+import FootstepTrail from './components/FootstepTrail';
 
 const landscape = `url("${process.env.PUBLIC_URL}/images/portfolio-landscape.jpg")`;
 
@@ -16,6 +17,7 @@ export default function App() {
         <a className="skip-link" href="#home">Skip to content</a>
         <Header />
         <main className="content">
+          <FootstepTrail />
           <Home />
           <FeaturedWork />
           <About />
