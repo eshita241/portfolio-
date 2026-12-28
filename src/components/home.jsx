@@ -1,21 +1,21 @@
 import React from 'react';
+import { FiArrowUpRight } from 'react-icons/fi';
 
 export default function Home() {
   return (
     <section className="intro" id="home" aria-labelledby="intro-title">
-      <div className="intro-topline"><span>Personal field notes</span><span className="intro-rule" /><span>01 / 05</span></div>
-      <div className="intro-grid">
-        <div className="intro-copy">
-          <h1 id="intro-title">Hi, I’m<br /><span>Eshita.</span></h1>
-          <p className="intro-tagline">Software engineer. Curious builder.</p>
-          <p className="intro-description">I enjoy understanding the problem behind the brief and building solutions that are useful to people.</p>
-          <a className="intro-link" href="#about">Discover more <span aria-hidden="true">↗</span></a>
+      <div className="intro-identity">
+        <div className="botanical-stamp" aria-hidden="true" />
+        <div>
+          <p className="intro-greeting">Hi, I’m</p>
+          <h1 id="intro-title">Eshita<span className="sr-only"> Chokhani</span></h1>
         </div>
-        <div className="portrait-collage">
-          <div className="portrait-grid" aria-hidden="true" />
-          <figure className="portrait-card"><img src="/images/my_image.jpg" alt="Eshita Chokhani" /><figcaption>A little curiosity goes a long way.</figcaption></figure>
-          <span className="collage-note" aria-hidden="true">building · learning · exploring</span>
-        </div>
+      </div>
+      <div className="intro-copy">
+        <p>Software engineer.<br />I build web apps and backend services.</p>
+        <a className="text-link" href="#about">
+          Discover more <FiArrowUpRight aria-hidden="true" />
+        </a>
       </div>
     </section>
   );

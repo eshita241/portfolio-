@@ -1,6 +1,20 @@
 import React from 'react';
-import { FaGithub, FaLinkedin, FaMedium } from 'react-icons/fa';
+import { FiGithub, FiLinkedin, FiMail, FiSend } from 'react-icons/fi';
+import { FaMediumM } from 'react-icons/fa';
+import SectionHeading from './SectionHeading';
 
 export default function Contact() {
-  return <section className="page-section contact-section" id="contact" aria-labelledby="contact-title"><div><p className="section-number">05 /</p><h2 id="contact-title">let’s connect</h2></div><div><p className="contact-copy">Ideas, collaboration, or a good conversation about building things — I’d love to hear from you.</p><a className="intro-link" href="mailto:eshitachokhani@gmail.com">Say hello <span aria-hidden="true">↗</span></a></div><div className="contact-links"><a href="https://github.com/eshita241" target="_blank" rel="noopener noreferrer"><FaGithub aria-hidden="true" /> GitHub <span aria-hidden="true">↗</span></a><a href="https://linkedin.com/in/eshita-chokhani-16098b24a" target="_blank" rel="noopener noreferrer"><FaLinkedin aria-hidden="true" /> LinkedIn <span aria-hidden="true">↗</span></a><a href="https://medium.com/@eshitachokhani" target="_blank" rel="noopener noreferrer"><FaMedium aria-hidden="true" /> Medium <span aria-hidden="true">↗</span></a></div></section>;
+  return (
+    <section className="page-section contact-section" id="contact" aria-labelledby="contact-title">
+      <SectionHeading id="contact-title" icon={FiSend} title="Let’s connect">
+        Have a project in mind or want to talk software? <a href="mailto:eshitachokhani@gmail.com">Send me a note.</a>
+      </SectionHeading>
+      <ul className="contact-links">
+        <li><a href="https://linkedin.com/in/eshita-chokhani-16098b24a" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)"><FiLinkedin aria-hidden="true" /></a></li>
+        <li><a href="https://github.com/eshita241" target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in a new tab)"><FiGithub aria-hidden="true" /></a></li>
+        <li><a href="https://medium.com/@eshitachokhani" target="_blank" rel="noopener noreferrer" aria-label="Medium (opens in a new tab)"><FaMediumM aria-hidden="true" /></a></li>
+        <li><a href="mailto:eshitachokhani@gmail.com" aria-label="Email Eshita"><FiMail aria-hidden="true" /></a></li>
+      </ul>
+    </section>
+  );
 }

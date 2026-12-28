@@ -1,10 +1,31 @@
 import React from 'react';
+import { FiCode, FiCpu, FiLayers, FiSmartphone, FiZap } from 'react-icons/fi';
+import SectionHeading from './SectionHeading';
 
-const skills = ['React', 'Next.js', 'React Native', 'JavaScript', 'Python', 'Java', 'C / C++', 'SQL', 'Tailwind CSS'];
+const capabilities = [
+  { title: 'Web development', tools: 'React, Next.js, Tailwind CSS', icon: FiCode },
+  { title: 'Backend development', tools: 'Python, Go, Node.js, SQL', icon: FiLayers },
+  { title: 'Mobile development', tools: 'React Native', icon: FiSmartphone },
+  { title: 'Cloud fundamentals', tools: 'AWS architecture', icon: FiCpu },
+];
 
 export default function About() {
-  return <section className="page-section about-grid" id="about" aria-labelledby="about-title">
-    <div className="about-column"><p className="section-number">01 /</p><h2 id="about-title">about</h2><p className="about-lead">I build software, explore new ideas, and enjoy turning curious questions into useful things.</p><p className="section-copy">I’m an Information Technology graduate from VIT, class of 2026. I’m drawn to the space where technology meets people: understanding a problem, exploring possibilities, and making thoughtful ideas work in practice.</p><p className="small-note">B.Tech, Information Technology · VIT · 2022–2026</p></div>
-    <div className="capabilities-column"><p className="section-number">02 /</p><h2>capabilities</h2><p className="section-copy">A toolkit for building, learning, and bringing ideas to life.</p><ul className="skill-list">{skills.map(skill => <li key={skill}>{skill}</li>)}</ul><p className="small-note">AWS Certified Solutions Architect – Associate</p></div>
-  </section>;
+  return (
+    <section className="page-section" id="about" aria-labelledby="about-title">
+      <SectionHeading id="about-title" icon={FiZap} title="Capabilities">
+        I build web and mobile software, from the interface people use to the services behind it.
+      </SectionHeading>
+      <ul className="skills-grid">
+        {capabilities.map(({ title, tools, icon: Icon }) => (
+          <li className="skill-card" key={title}>
+            <Icon aria-hidden="true" />
+            <div><h3>{title}</h3><p>{tools}</p></div>
+          </li>
+        ))}
+      </ul>
+      <p className="about-note">
+        B.Tech in Information Technology, VIT · AWS Certified Solutions Architect – Associate
+      </p>
+    </section>
+  );
 }
