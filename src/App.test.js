@@ -5,7 +5,7 @@ test('shows the current profile, experience, and selected projects', () => {
   render(<App />);
 
   expect(screen.getByRole('heading', { name: 'Eshita Chokhani' })).toBeInTheDocument();
-  expect(screen.getByText(/making complicated workflows simpler/)).toBeInTheDocument();
+  expect(screen.getByText(/books we read say as much about us/)).toBeInTheDocument();
   expect(screen.getByRole('heading', { name: 'Vellore Institute of Technology' })).toBeInTheDocument();
   expect(screen.getByText(/B\.Tech in Information Technology.*2026/)).toBeInTheDocument();
 
@@ -50,8 +50,12 @@ test('opens the personal page from the bookshelf and keeps campus details in the
   const opening = screen.getByRole('region', { name: 'Eshita Chokhani' });
   expect(within(opening).getByText('Harry Potter')).toBeVisible();
   expect(within(opening).getByText('Agatha Christie')).toBeVisible();
-  expect(opening.querySelectorAll('.shelf-row')).toHaveLength(3);
-  expect(opening.querySelectorAll('.shelf-spine')).toHaveLength(20);
+  expect(opening.querySelectorAll('.opening-bookcase')).toHaveLength(2);
+  expect(opening.querySelectorAll('.shelf-row')).toHaveLength(8);
+  expect(opening.querySelectorAll('.shelf-spine')).toHaveLength(79);
+  expect(opening.querySelectorAll('.shelf-tooltip')).toHaveLength(80);
+  expect(within(opening).getByRole('button', { name: "Open Eshita Chokhani's portfolio book" })).toBeVisible();
+  expect(within(opening).getByRole('link', { name: /Let's talk books/ })).toHaveAttribute('href', '#contact');
   const contents = within(opening).getByRole('navigation', { name: 'Contents' });
   expect(within(contents).getAllByRole('link')).toHaveLength(6);
   expect(within(contents).getByRole('link', { name: 'Contact Me' })).toHaveAttribute('href', '#contact');
@@ -83,6 +87,76 @@ test('opens the personal page from the bookshelf and keeps campus details in the
   expect(within(map).getByText(/LinkedIn communications/)).toBeVisible();
   expect(within(map).getByRole('link', { name: 'Community details' })).toHaveAttribute('href', '#community-vinnovate');
   expect(within(personalPage).getAllByRole('heading', { name: 'Campus community' })).toHaveLength(1);
+});
+
+test('keeps book focus steady across small pointer gaps before clearing it', () => {
+  const { unmount } = render(<App />);
+  const opening = screen.getByRole('region', { name: 'Eshita Chokhani' });
+  const stage = opening.querySelector('.opening-stage');
+  const [first, second] = opening.querySelectorAll('.shelf-spine');
+  jest.useFakeTimers();
+
+  try {
+    fireEvent.pointerMove(first, { pointerType: 'mouse' });
+    act(() => jest.advanceTimersByTime(85));
+    expect(first).toHaveAttribute('data-shelf-active', 'true');
+    expect(opening).toHaveAttribute('data-shelf-focused', 'true');
+
+    fireEvent.pointerMove(stage.querySelector('.intro-copy'), { pointerType: 'mouse' });
+    act(() => jest.advanceTimersByTime(75));
+    expect(first).toHaveAttribute('data-shelf-active', 'true');
+
+    fireEvent.pointerMove(second, { pointerType: 'mouse' });
+    act(() => jest.advanceTimersByTime(85));
+    expect(first).not.toHaveAttribute('data-shelf-active');
+    expect(second).toHaveAttribute('data-shelf-active', 'true');
+
+    fireEvent.pointerLeave(stage, { pointerType: 'mouse' });
+    act(() => jest.advanceTimersByTime(150));
+    expect(opening).toHaveAttribute('data-shelf-focused', 'false');
+    expect(second).not.toHaveAttribute('data-shelf-active');
+  } finally {
+    unmount();
+    jest.useRealTimers();
+  }
+});
+
+test('traces project books to the tools used to build them', () => {
+  const { unmount } = render(<App />);
+  const opening = screen.getByRole('region', { name: 'Eshita Chokhani' });
+  const stage = opening.querySelector('.opening-stage');
+  const book = (title) => [...opening.querySelectorAll('.shelf-spine')].find((spine) => spine.dataset.bookTitle === title);
+  const rmfpl = opening.querySelector('[data-project-id="rmfpl-production"]');
+  const unipool = opening.querySelector('[data-project-id="unipool"]');
+  jest.useFakeTimers();
+
+  try {
+    fireEvent.pointerMove(rmfpl, { pointerType: 'mouse' });
+    act(() => jest.advanceTimersByTime(85));
+    for (const skill of ['React', 'Express.js', 'Prisma', 'PostgreSQL']) {
+      expect(book(skill)).toHaveAttribute('data-shelf-connected', 'true');
+    }
+    expect(book('C++')).not.toHaveAttribute('data-shelf-connected');
+
+    fireEvent.pointerMove(unipool, { pointerType: 'mouse' });
+    act(() => jest.advanceTimersByTime(85));
+    for (const skill of ['Go', 'Go Fiber', 'GORM', 'React Native', 'PostgreSQL']) {
+      expect(book(skill)).toHaveAttribute('data-shelf-connected', 'true');
+    }
+    expect(book('Express.js')).not.toHaveAttribute('data-shelf-connected');
+
+    fireEvent.pointerMove(book('React'), { pointerType: 'mouse' });
+    act(() => jest.advanceTimersByTime(85));
+    expect(rmfpl).toHaveAttribute('data-shelf-connected', 'true');
+    expect(unipool).toHaveAttribute('data-shelf-connected', 'true');
+
+    fireEvent.pointerLeave(stage, { pointerType: 'mouse' });
+    act(() => jest.advanceTimersByTime(150));
+    expect(opening.querySelector('[data-shelf-connected]')).toBeNull();
+  } finally {
+    unmount();
+    jest.useRealTimers();
+  }
 });
 
 test('shows the map inline, highlights the connected path, and links topics to the book', () => {
@@ -194,7 +268,10 @@ test('opens the bookshelf and keeps every chapter readable while tracking the cu
   jest.spyOn(stage, 'getBoundingClientRect').mockReturnValue({ left: 0, top: 0, width: 1000 });
   jest.spyOn(stage.querySelector('.shelf-slot'), 'getBoundingClientRect').mockReturnValue({ left: 700, top: 250, height: 100 });
   chapterSections.forEach((id, index) => {
-    jest.spyOn(book.querySelector(`#${id}`), 'getBoundingClientRect').mockImplementation(() => ({ top: 1200 + index * 600 - window.scrollY }));
+    jest.spyOn(book.querySelector(`#${id}`), 'getBoundingClientRect').mockImplementation(() => ({
+      top: 1200 + index * 600 - window.scrollY,
+      bottom: 1800 + index * 600 - window.scrollY,
+    }));
   });
 
   async function scrollTo(position) {
@@ -207,12 +284,14 @@ test('opens the bookshelf and keeps every chapter readable while tracking the cu
 
   try {
     await scrollTo(0);
+    expect(opening).toHaveAttribute('data-opening-idle', 'true');
     expect(opening.style.getPropertyValue('--book-turn')).toBe('-90deg');
     expect(opening.style.getPropertyValue('--shelf-opacity')).toBe('1');
     expect(opening.style.getPropertyValue('--book-width')).toBe('71px');
     expect(opening.style.getPropertyValue('--puzzle-x')).toBe('56px');
 
     await scrollTo(160);
+    expect(opening).toHaveAttribute('data-opening-idle', 'false');
     expect(parseFloat(opening.style.getPropertyValue('--book-turn'))).toBeGreaterThan(-90);
     expect(opening.style.getPropertyValue('--cover-turn')).toBe('0deg');
 
@@ -236,7 +315,12 @@ test('opens the bookshelf and keeps every chapter readable while tracking the cu
     expect(within(chapterNav).getByRole('link', { name: 'Chapter 4: Background' })).toHaveAttribute('aria-current', 'location');
     expect([...book.querySelectorAll('.book-page')].every((page) => !page.hasAttribute('data-page-leaving') && !page.style.clipPath)).toBe(true);
 
+    await scrollTo(3950);
+    expect(within(chapterNav).getByRole('link', { name: 'Chapter 6: Contact Me' })).toHaveAttribute('aria-current', 'location');
+    expect(chapterNav.querySelector('[data-current-chapter-title]')).toHaveTextContent('Contact Me');
+
     await scrollTo(0);
+    expect(opening).toHaveAttribute('data-opening-idle', 'true');
     expect(opening.style.getPropertyValue('--book-turn')).toBe('-90deg');
     expect(within(chapterNav).getByRole('link', { name: 'Chapter 1: Get to know me' })).toHaveAttribute('aria-current', 'location');
   } finally {
@@ -249,6 +333,7 @@ test('opens the bookshelf and keeps every chapter readable while tracking the cu
 test('keeps the shelves and chapter content static when reduced motion is enabled', () => {
   const originalMatchMedia = window.matchMedia;
   window.matchMedia = jest.fn().mockReturnValue({ matches: true });
+  const initialUrl = window.location.href;
   try {
     render(<App />);
     const opening = screen.getByRole('region', { name: 'Eshita Chokhani' });
@@ -256,7 +341,13 @@ test('keeps the shelves and chapter content static when reduced motion is enable
     expect(opening.style.getPropertyValue('--puzzle-x')).toBe('0px');
     const book = opening.nextElementSibling;
     expect([...book.querySelectorAll('.book-spread')].every((spread) => !spread.hasAttribute('data-turn'))).toBe(true);
+    const firstChapter = screen.getByRole('region', { name: 'Get to know me' });
+    firstChapter.scrollIntoView = jest.fn();
+    fireEvent.click(within(opening).getByRole('button', { name: "Open Eshita Chokhani's portfolio book" }));
+    expect(firstChapter.scrollIntoView).toHaveBeenCalledWith({ behavior: 'instant' });
+    expect(within(firstChapter).getByRole('heading', { name: 'Get to know me' })).toHaveFocus();
   } finally {
+    window.history.replaceState(null, '', initialUrl);
     window.matchMedia = originalMatchMedia;
   }
 });

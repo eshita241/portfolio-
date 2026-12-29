@@ -24,7 +24,7 @@ export function BookContents() {
     <div className="opening-contents">
       <div className="contents-portrait"><PortraitPuzzle /></div>
       <nav className="book-contents-nav" aria-labelledby="book-contents-title">
-        <h2 id="book-contents-title">Contents</h2>
+        <h2 id="book-contents-title" tabIndex={-1}>Contents</h2>
         <ol>
           {chapters.map(({ id, title }, index) => (
             <li key={id}>
@@ -62,6 +62,9 @@ function updateReadingPosition(book) {
   sections.forEach((section, index) => {
     if (section.getBoundingClientRect().top <= readingLine) current = index;
   });
+  const contactBounds = sections[sections.length - 1].getBoundingClientRect();
+  const visibleContact = Math.min(window.innerHeight, contactBounds.bottom) - Math.max(readingLine, contactBounds.top);
+  if (visibleContact >= Math.min(220, window.innerHeight * .25)) current = chapters.length - 1;
 
   currentNumber.textContent = String(current + 1).padStart(2, '0');
   currentTitle.textContent = chapters[current].title;

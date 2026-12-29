@@ -15,7 +15,7 @@ export default function Contact() {
     <section className="page-section contact-section" id="contact" aria-labelledby="contact-title">
       <div>
         <SectionHeading id="contact-title" icon={FiSend} title="Contact Me">
-          Have a project in mind or want to talk software? <a href="mailto:eshitachokhani@gmail.com">Send me a note.</a>
+          Have a project in mind, want to talk software, or have a book recommendation? <a href="mailto:eshitachokhani@gmail.com">Send me a note.</a>
         </SectionHeading>
         <ul className="contact-links">
           <li><a href="https://linkedin.com/in/eshita-chokhani-16098b24a" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)"><FiLinkedin aria-hidden="true" /></a></li>
