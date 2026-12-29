@@ -5,8 +5,8 @@ const restartInterval = 450;
 const printMargin = 15;
 
 function measureRoute(trail) {
-  const sections = [...trail.parentElement.children].filter((child) => child.tagName === 'SECTION');
-  const padding = window.getComputedStyle(sections[0]);
+  const sections = [...trail.parentElement.children].filter((child) => child.matches('section, .book-spread'));
+  const padding = window.getComputedStyle(sections[0].querySelector('section') || sections[0]);
   const gutter = parseFloat(padding.paddingLeft);
   const crossingRoom = parseFloat(padding.paddingTop) - printMargin;
   const left = gutter / 2;

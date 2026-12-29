@@ -1,12 +1,13 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { FiArrowUpRight, FiFeather, FiMenu, FiX } from 'react-icons/fi';
+import { FiArrowUpRight, FiMenu, FiX } from 'react-icons/fi';
 
 const links = [
-  { name: 'Home', href: '#home' },
-  { name: 'About', href: '#about' },
-  { name: 'Experience', href: '#experience' },
+  { name: 'Get to know me', href: '#explore' },
   { name: 'Projects', href: '#projects' },
-  { name: 'Contact', href: '#contact', className: 'mobile-contact' },
+  { name: 'Experience', href: '#experience' },
+  { name: 'Background', href: '#about' },
+  { name: 'Beyond Work', href: '#beyond-work' },
+  { name: 'Contact Me', href: '#contact', className: 'mobile-contact' },
 ];
 
 export default function Header() {
@@ -38,7 +39,7 @@ export default function Header() {
     <header className="site-header">
       <div className="header-identity">
         <a className="site-brand" href="#home" aria-label="Eshita Chokhani, home">
-          <FiFeather aria-hidden="true" />
+          <span aria-hidden="true">EC</span>
         </a>
         <span className="header-location">Based in India</span>
       </div>
@@ -63,7 +64,7 @@ export default function Header() {
         </ul>
       </nav>
       <a className="header-contact" href="#contact">
-        Get in touch <FiArrowUpRight aria-hidden="true" />
+        Contact Me <FiArrowUpRight aria-hidden="true" />
       </a>
     </header>
   );
